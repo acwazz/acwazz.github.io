@@ -430,6 +430,7 @@
     font-size: 0.85rem;
     color: var(--text-2);
     font-weight: 400;
+    margin-left: auto;
 }
 
 /* Dev Section — Subsection Links */
