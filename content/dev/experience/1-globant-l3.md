@@ -6,7 +6,7 @@ weight = 1
 [extra]
 company = "Globant Italy S.p.A. @ Aleph Digital"
 company_url = "https://www.globant.com/"
-dates = "July 2026 - Present"
+dates = "July 2026 - September 2026"
 location = "Remote"
 tags = ["Python", "n8n", "Terraform", "Google BigQuery", "Git", "Bitbucket", "Google Cloud Platform", "Claude AI", "Agentic Development", "Teamwork", "Architecture"]
 +++
