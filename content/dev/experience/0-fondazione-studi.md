@@ -8,7 +8,7 @@ company = "Fondazione Studi s.r.l."
 company_url = "https://www.consulentidellavoro.it/siti-istituzionali/fs"
 dates = "October 2026 - Present"
 location = "Rome, IT"
-tags = ["Python", "Gleam", "n8n", "Git", "GitHub", "OVH", "Hetzner", "OpenRouter", "Docker", "Jenkins", "Argo", "Rancher", "Fleet", "Playwright", "CI/CD", "GitOps", "TDD", "Agentic Development", "Observability", "Teamwork", "Architecture", "Infrastructure"]
+tags = ["Python", "Gleam", "Node.js", "n8n", "Git", "GitHub", "OVH", "Hetzner", "OpenRouter", "Podman", "Argo", "Rancher", "Fleet", "Playwright", "CI/CD", "GitOps", "TDD", "Agentic Development", "Observability", "Teamwork", "Architecture", "Infrastructure"]
 +++
 
 * **Legacy Modernization**: Modernized legacy platforms and the wider ecosystem to reduce technical debt and migrate from physical infrastructure to the cloud.

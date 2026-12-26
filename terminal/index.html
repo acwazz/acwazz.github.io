@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emanuele Addis — terminal</title>
+    <meta name="description" content="My personal website!" />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("ui-mode") || "terminal";
+          document.documentElement.dataset.uiMode = mode;
+          if (mode === "classic") {
+            var p = (location.hash || "").replace(/^#/, "");
+            var url = "/classic/";
+            if (p && p !== "/") url = "/classic" + p.replace(/\/+$/, "") + "/";
+            location.replace(url);
+          }
+        } catch (e) {}
+        try {
+          var t = localStorage.getItem("theme-storage") || "auto";
+          var dark =
+            t === "dark" ||
+            (t === "auto" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.classList.toggle("light", !dark);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./src/terminal.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/index.tsx"></script>
+  </body>
+</html>

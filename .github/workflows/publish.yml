@@ -28,11 +28,28 @@ jobs:
         uses: actions/checkout@v6.0.1
         with:
           submodules: recursive
-      - name: Build site
-        uses: getzola/github-pages@066755243e69f508fd1a74739fbf1a65f656c790
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Build terminal
+        working-directory: terminal
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+      - name: Sync shared content
+        run: |
+          mkdir -p classic/content
+          rsync -a --delete content/ classic/content/
+      - name: Build classic
+        run: |
+          docker run --rm -v "$PWD":/app --workdir /app/classic ghcr.io/getzola/zola:v0.22.1 build --base-url https://emanueleaddis.it/classic
+          rm -rf dist/classic
+          mkdir -p dist
+          cp -R classic/public dist/classic
+          cp CNAME dist/CNAME
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          zola_version: v0.22.1
-          working_directory: .
+          path: dist
 
   deploy:
     runs-on: ubuntu-latest

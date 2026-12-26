@@ -1,2 +1,10 @@
 .public
 .vscode
+.opencode
+.impeccable/config.local.json
+classic/content
+classic/public
+dist
+terminal/node_modules
+terminal/src/content.generated.json
+terminal/dist
