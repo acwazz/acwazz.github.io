@@ -188,6 +188,14 @@ export function App() {
     setBlocks((b) => [...b, { id: next(), kind: "raw", html }]);
   }
 
+  function onOutputClick(e: MouseEvent) {
+    const target = (e.target as HTMLElement)?.closest("[data-set-cmd]");
+    if (!target) return;
+    e.preventDefault();
+    setInputValue(target.getAttribute("data-set-cmd") ?? "");
+    inputEl?.focus();
+  }
+
   function pushPage(node: ContentNode) {
     setBlocks((b) => [
       ...b,
@@ -291,12 +299,8 @@ export function App() {
           return;
         }
         setCwd(node.path);
-        if (node.path === "/") {
-          showNode(node, true);
-        } else {
-          setViewPath(node.path);
-          window.history.replaceState(null, "", hashFor(node.path));
-        }
+        setViewPath(node.path);
+        window.history.replaceState(null, "", hashFor(node.path));
         return;
       }
       case "career": {
@@ -330,8 +334,11 @@ export function App() {
             meta.push(item.tags.map((t) => "#" + t).join(" "));
           }
           if (meta.length) pushLine(`  ${meta.join(" · ")}`, "term-muted");
-          pushLine(`  type: cat ${item.path}`, "term-muted");
-          if (i < items.length - 1) pushLine("");
+          const catCmd = escapeHtml(`cat ${item.path}`);
+          pushRaw(
+            `  <a class="term-link term-muted" href="#" data-set-cmd="${catCmd}">type: ${catCmd}</a>`,
+          );
+          pushLine("");
         }
         return;
       }
@@ -506,20 +513,6 @@ export function App() {
     applyTheme();
   }
 
-  function showRoute(initial: boolean) {
-    const p = pathFromHash();
-    const node = findNode(content.root, p);
-    if (!node) {
-      if (initial) pushBanner();
-      pushLine(`no such page: ${p}`, "term-error");
-      return;
-    }
-    if (node.kind === "dir") setCwd(node.path);
-    else setCwd(parentPath(node.path));
-    pushPage(node);
-    setViewPath(node.path);
-  }
-
   onMount(() => {
     if (document.documentElement.dataset.uiMode === "classic") {
       return;
@@ -527,12 +520,21 @@ export function App() {
     const initial = pathFromHash();
     pushBanner();
     if (initial === "/") {
-      pushPage(content.root);
       setViewPath("/");
       setBlocks((b) => [...b, { id: next(), kind: "command", cwd: "/", text: "ls" }]);
       run("ls", "");
     } else {
-      showRoute(true);
+      const node = findNode(content.root, initial);
+      if (!node) {
+        pushLine(`no such page: ${initial}`, "term-error");
+      } else {
+        const cmd = node.kind === "dir" ? "cd" : "cat";
+        setBlocks((b) => [
+          ...b,
+          { id: next(), kind: "command", cwd: "/", text: `${cmd} ${node.path}` },
+        ]);
+        run(cmd, node.path);
+      }
     }
 
     const onHashChange = () => {
@@ -575,14 +577,7 @@ export function App() {
   });
 
   return (
-    <div
-      class="terminal"
-      onClick={(e) => {
-        if (!window.getSelection()?.toString() && e.target !== inputEl) {
-          inputEl?.focus();
-        }
-      }}
-    >
+    <>
       <div class="term-bar">
         <div class="term-bar-group">
           <a
@@ -642,8 +637,20 @@ export function App() {
         </div>
       </div>
 
-      <div class="term-scroll" ref={(el) => (scrollEl = el)}>
-        <div class="term-output" aria-live="polite">
+      <div class="term-about">
+        <div class="term-page-title">{content.root.title}</div>
+        <div class="term-md" innerHTML={content.root.html} />
+      </div>
+      <div
+        class="terminal"
+        onClick={(e) => {
+          if (!window.getSelection()?.toString() && e.target !== inputEl) {
+            inputEl?.focus();
+          }
+        }}
+      >
+        <div class="term-scroll" ref={(el) => (scrollEl = el)}>
+        <div class="term-output" aria-live="polite" onClick={onOutputClick}>
           <For each={blocks()}>
             {(b) =>
               b.kind === "line" ? (
@@ -735,6 +742,7 @@ export function App() {
         use <kbd class="term-kbd">Tab ⇥</kbd> to autocomplete command · use{" "}
         <kbd class="term-kbd">Ctrl+L</kbd> to clear the terminal
       </div>
-    </div>
+      </div>
+    </>
   );
 }
