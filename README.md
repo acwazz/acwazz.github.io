@@ -2,7 +2,9 @@
 
 Monorepo for my personal website. One shared content source, two UIs:
 
-- `content/` — shared Markdown + TOML frontmatter, source of truth for both UIs.
+- `shared/src/` — shared implementation: `content/` (Markdown + TOML frontmatter, source
+  of truth for both UIs), `assets/` (fonts, favicon shared across UIs), and the content +
+  search-index build pipeline (`build.ts`, `search-keys.ts`).
 - `terminal/` — SolidJS terminal UX, built with Bun. Default UI, served at `/`.
 - `classic/` — [Zola](https://getzola.org) site with the
   [Apollo](https://github.com/not-matthias/apollo) theme (git submodule). Served at
@@ -23,8 +25,8 @@ Run from the repo root:
 
 - `just build` — builds both UIs into `dist/` (terminal at `/`, classic at `/classic/`).
 - `just build-terminal` — content pipeline + SolidJS build into `dist/`.
-- `just build-classic` — syncs `content/` into `classic/content/`, then builds Zola into
-  `dist/classic/`.
+- `just build-classic` — syncs `shared/src/content/` and `shared/src/assets/` into
+  `classic/`, then builds Zola into `dist/classic/`.
 - `just rundev` — builds and serves `dist/` on `http://localhost:8000`.
 
 There are no tests, linters, or formatters. Verify changes by building.

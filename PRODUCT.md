@@ -33,8 +33,8 @@ One owned site where a developer's career timeline, technical writing, and music
 
 ## Evidence on Hand
 
-- Real career timeline entries under `content/dev/experience/`.
-- Real technical writing under `content/dev/` and `content/blog/`.
+- Real career timeline entries under `shared/src/content/dev/experience/`.
+- Real technical writing under `shared/src/content/dev/` and `shared/src/content/blog/`.
 - Existing brand assets (favicon) and social links.
 
 ## Product Principles

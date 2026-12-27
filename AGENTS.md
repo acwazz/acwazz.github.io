@@ -2,21 +2,27 @@
 
 Monorepo for `emanueleaddis.it`, with one shared content source and two UIs:
 
-- `content/` — shared Markdown + TOML frontmatter (source of truth for both UIs).
+- `shared/src/` — shared content pipeline used by both UIs:
+  - `content/` — Markdown + TOML frontmatter (source of truth for both UIs).
+  - `assets/` — fonts/favicon shared by both UIs.
+  - `build.ts` / `search-keys.ts` — parses `content/` once into a content tree and a
+    Fuse.js search index, consumed by `terminal/scripts/build-content.ts`.
 - `classic/` — Zola site + [Apollo](https://github.com/not-matthias/apollo) theme
   (submodule at `classic/themes/apollo`).
 - `terminal/` — SolidJS terminal app compiled with Bun.
+- This is a Bun workspace (`package.json` at the root, `bun.lock` is the single
+  lockfile) — always run `bun install` from the repo root, not inside `terminal/`.
 
 ## Commands
 
 Run from the repo root:
 
 - `git submodule update --init` — **required first**; the theme is a git submodule.
-- `just install` — pulls the Zola image and `bun install` in `terminal/`.
+- `just install` — pulls the Zola image and runs `bun install` at the repo root.
 - `just build` — builds both UIs into `dist/` (terminal at `/`, classic at `/classic/`).
-- `just build-terminal` — Bun content build + Solid build into `dist/`.
-- `just build-classic` — syncs `content/` into `classic/content/` then builds Zola into
-  `dist/classic/`.
+- `just build-terminal` — shared content/search-index build + Solid build into `dist/`.
+- `just build-classic` — syncs `shared/src/content/` and `shared/src/assets/` into
+  `classic/content/` and `classic/static/`, then builds Zola into `dist/classic/`.
 - `just rundev` — builds and serves `dist/` on `http://localhost:8000`.
 - Raw Zola build: `docker run --rm -v "$PWD":/app --workdir /app/classic ghcr.io/getzola/zola:v0.22.1 build`
 
@@ -35,8 +41,10 @@ release* (or manual `workflow_dispatch`), not on push. It builds both UIs and pu
 
 ## Gotchas
 
-- Zola always reads `<root>/content`, so `just build-classic` copies `content/` into
-  `classic/content/` (gitignored; never edit it by hand).
+- Zola always reads `<root>/content`, so `just build-classic` copies
+  `shared/src/content/` into `classic/content/` (gitignored; never edit it by hand), and
+  `shared/src/assets/` into `classic/static/` (`classic/static/fonts/CascadiaMono` and
+  `classic/static/imgs/favicon.png` are gitignored, synced from `shared/src/assets/`).
 - Classic is served under `/classic/` (`base_url` in `classic/config.toml`); asset URLs in
   `classic/static/css/overrides.css` are relative for that reason.
 - `error_on_missing_language = true` in `classic/config.toml`: every fenced code block must
@@ -48,10 +56,15 @@ release* (or manual `workflow_dispatch`), not on push. It builds both UIs and pu
 
 ## Content layout
 
-- `content/dev/experience/N-*.md` — career timeline entries. Section sorts by `weight`
-  ascending; filename number matches `weight`.
+- `shared/src/content/dev/experience/N-*.md` — career timeline entries. Section sorts by
+  `weight` ascending; filename number matches `weight`.
   - Front matter is TOML. Entry fields live under `[extra]`: `company`, `company_url`
-    (optional), `dates`, `location`, `tags` (array).
-- `content/dev/`, `content/blog/` — sections (`_index.md`); `classic/templates/*.html`
-  (`dev.html`, `experience.html`, `page.html`) override the theme.
+    (optional), `dates`, `location`, `tags` (array). `[taxonomies].topics` holds the Zola
+    taxonomy terms (used by the `blog/` section).
+- `shared/src/content/dev/`, `shared/src/content/blog/` — sections (`_index.md`);
+  `classic/templates/*.html` (`dev.html`, `experience.html`, `page.html`) override the
+  theme.
+- Drafts (`draft = true` in frontmatter) are excluded from both UIs by default —
+  `buildContentModel()` in `shared/src/build.ts` takes an `includeDrafts` flag (off by
+  default), mirroring Zola's `zola build` vs `zola build --drafts`.
 - `classic/config.toml` `[extra]` holds menu, socials, and stylesheet list.

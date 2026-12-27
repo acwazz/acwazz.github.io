@@ -30,15 +30,19 @@ jobs:
           submodules: recursive
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
       - name: Build terminal
         working-directory: terminal
-        run: |
-          bun install --frozen-lockfile
-          bun run build
+        run: bun run build
       - name: Sync shared content
         run: |
           mkdir -p classic/content
-          rsync -a --delete content/ classic/content/
+          rsync -a --delete shared/src/content/ classic/content/
+      - name: Sync shared assets
+        run: |
+          mkdir -p classic/static/fonts classic/static/imgs
+          rsync -a shared/src/assets/ classic/static/
       - name: Build classic
         run: |
           docker run --rm -v "$PWD":/app --workdir /app/classic ghcr.io/getzola/zola:v0.22.1 build --base-url https://emanueleaddis.it/classic

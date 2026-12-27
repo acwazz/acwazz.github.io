@@ -2,7 +2,7 @@
   font-family: "Cascadia Mono";
   font-style: normal;
   font-weight: 400;
-  src: url("../../classic/static/fonts/CascadiaMono/CascadiaMono-Regular.ttf");
+  src: url("../../shared/src/assets/fonts/CascadiaMono/CascadiaMono-Regular.ttf");
   font-display: swap;
 }
 
@@ -10,7 +10,7 @@
   font-family: "Cascadia Mono";
   font-style: normal;
   font-weight: 700;
-  src: url("../../classic/static/fonts/CascadiaMono/CascadiaMono-Bold.ttf");
+  src: url("../../shared/src/assets/fonts/CascadiaMono/CascadiaMono-Bold.ttf");
   font-display: swap;
 }
 

@@ -1,5 +1,6 @@
 import { createSignal, For, onCleanup, onMount, createEffect } from "solid-js";
 import { content } from "./content";
+import { search as searchContent } from "./search";
 import {
   normalizePath,
   resolvePath,
@@ -35,6 +36,7 @@ const COMMANDS = [
   "pwd",
   "career",
   "tree",
+  "search",
   "links",
   "github",
   "soundcloud",
@@ -255,6 +257,7 @@ export function App() {
         pushLine("  pwd            Show the current path");
         pushLine("  career         List all career items");
         pushLine("  tree [path]    Show the content tree");
+        pushLine("  search <query> Search pages by title, tags, and content");
         pushLine("  links          List links");
         pushLine("  classic        Open the classic website");
         pushLine("  clear          Clear the screen");
@@ -354,6 +357,24 @@ export function App() {
           return;
         }
         pushTree(node);
+        return;
+      }
+      case "search": {
+        if (!arg) {
+          pushLine("search: missing query. Usage: search <query>", "term-error");
+          return;
+        }
+        const results = searchContent(arg);
+        if (!results.length) {
+          pushLine(`no results for "${arg}"`, "term-muted");
+          return;
+        }
+        pushLine(`Search results for "${arg}":`, "term-bold");
+        for (const r of results) {
+          const href = escapeHtml(hashFor(r.path));
+          pushRaw(`<a class="term-link" href="${href}">${escapeHtml(r.title)}</a>`);
+          if (r.description) pushLine(`  ${r.description}`, "term-muted");
+        }
         return;
       }
       case "links":

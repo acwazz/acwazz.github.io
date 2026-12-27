@@ -4,9 +4,19 @@ Keep this for later: a plan to replace Zola with a SolidJS build for the **class
 so both UIs (classic and terminal) share one content pipeline, one stack (SolidJS + Bun),
 and one build, and the Zola theme/submodule can be dropped.
 
-Context: see [terminal-mode.md](terminal-mode.md) for the monorepo plan (shared `content/`,
-`classic/` = Zola, `terminal/` = SolidJS app). This plan is the next step after that:
-migrate `classic/` off Zola onto the same SolidJS/Bun foundation as the terminal.
+Context: shared `content/`, `classic/` = Zola, `terminal/` = SolidJS app (a Bun workspace
+at the repo root). This plan is the next step after that: migrate `classic/` off Zola onto
+the same SolidJS/Bun foundation as the terminal.
+
+**Progress — Phase 1 done**: the content + search pipeline is already extracted and
+shared, ahead of any classic rewrite:
+- `shared/src/content/` — the Markdown + TOML content (moved out of the repo root).
+- `shared/src/assets/` — fonts/favicon shared by both UIs; synced into `classic/static/`
+  at build time (`just sync-assets`), same treatment as `classic/content/`.
+- `shared/src/build.ts` / `search-keys.ts` — parses `content/` once into a content tree
+  (drafts excluded by default, taxonomy `topics` indexed) and a Fuse.js search index,
+  consumed today by `terminal/scripts/build-content.ts`; `classic/` will reuse the same
+  module once it drops Zola (Phase 2+ below).
 
 ## Goals
 

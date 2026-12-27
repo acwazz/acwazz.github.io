@@ -1,0 +1,11 @@
+{
+  "name": "emanueleaddis-it",
+  "private": true,
+  "workspaces": ["terminal"],
+  "dependencies": {
+    "fuse.js": "^7.5.0",
+    "markdown-it": "^14.1.0",
+    "shiki": "^3.0.0",
+    "smol-toml": "^1.3.1"
+  }
+}

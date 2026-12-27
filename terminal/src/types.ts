@@ -27,4 +27,12 @@ export type ContentNode = DirNode | PageNode;
 export type Content = {
   generatedAt: string;
   root: DirNode;
+  topics: Record<string, string[]>;
+};
+
+export type { SearchDoc } from "../../shared/content/search-keys";
+
+export type SearchData = {
+  index: object;
+  docs: SearchDoc[];
 };

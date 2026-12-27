@@ -3,8 +3,12 @@
 .opencode
 .impeccable/config.local.json
 classic/content
+classic/static/fonts/CascadiaMono
+classic/static/imgs/favicon.png
 classic/public
 dist
+node_modules
 terminal/node_modules
 terminal/src/content.generated.json
+terminal/src/search.generated.json
 terminal/dist

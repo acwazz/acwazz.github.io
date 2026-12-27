@@ -24,13 +24,13 @@ if (!result.success) {
 }
 
 await cp(
-  resolve(repoRoot, "classic/static/fonts/CascadiaMono"),
+  resolve(repoRoot, "shared/src/assets/fonts/CascadiaMono"),
   resolve(dist, "fonts/CascadiaMono"),
   { recursive: true },
 );
 await mkdir(resolve(dist, "imgs"), { recursive: true });
 await cp(
-  resolve(repoRoot, "classic/static/imgs/favicon.png"),
+  resolve(repoRoot, "shared/src/assets/imgs/favicon.png"),
   resolve(dist, "imgs/favicon.png"),
 );
 
