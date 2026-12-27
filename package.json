@@ -1,11 +1,14 @@
 {
   "name": "emanueleaddis-it",
   "private": true,
-  "workspaces": ["terminal"],
+  "workspaces": ["terminal", "classic"],
   "dependencies": {
+    "feed": "^6.0.0",
     "fuse.js": "^7.5.0",
     "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^10.1.1",
     "shiki": "^3.0.0",
+    "sitemap": "^10.0.0",
     "smol-toml": "^1.3.1"
   }
 }

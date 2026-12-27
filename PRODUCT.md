@@ -20,7 +20,7 @@ One owned site where a developer's career timeline, technical writing, and music
 
 ## Capabilities and Constraints
 
-- Static site built with Zola and the Apollo theme, deployed to GitHub Pages at `emanueleaddis.it`.
+- Two static UIs sharing one content source, deployed to GitHub Pages at `emanueleaddis.it`: a SolidJS terminal UX at `/` and a hand-written Bun/TypeScript "classic" site at `/classic/`.
 - Sections: home, `/dev` (technical writing plus a career-experience timeline), and a blog section (currently not shown in the menu).
 - Content may evolve freely; the name, domain, and socials are fixed (see Brand Commitments).
 - Publishing is release-driven via GitHub Actions, not on push.

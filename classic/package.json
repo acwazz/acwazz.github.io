@@ -1,0 +1,12 @@
+{
+  "name": "classic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/render.ts"
+  },
+  "dependencies": {
+    "feed": "^6.0.0",
+    "sitemap": "^10.0.0"
+  }
+}

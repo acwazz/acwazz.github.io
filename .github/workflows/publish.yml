@@ -26,8 +26,6 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v6.0.1
-        with:
-          submodules: recursive
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
       - name: Install dependencies
@@ -35,21 +33,11 @@ jobs:
       - name: Build terminal
         working-directory: terminal
         run: bun run build
-      - name: Sync shared content
-        run: |
-          mkdir -p classic/content
-          rsync -a --delete shared/src/content/ classic/content/
-      - name: Sync shared assets
-        run: |
-          mkdir -p classic/static/fonts classic/static/imgs
-          rsync -a shared/src/assets/ classic/static/
       - name: Build classic
-        run: |
-          docker run --rm -v "$PWD":/app --workdir /app/classic ghcr.io/getzola/zola:v0.22.1 build --base-url https://emanueleaddis.it/classic
-          rm -rf dist/classic
-          mkdir -p dist
-          cp -R classic/public dist/classic
-          cp CNAME dist/CNAME
+        working-directory: classic
+        run: bun run build
+      - name: Add CNAME
+        run: cp CNAME dist/CNAME
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

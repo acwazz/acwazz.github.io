@@ -6,11 +6,14 @@ import { readdir, readFile } from "node:fs/promises";
 import { resolve, basename } from "node:path";
 import { parse as parseToml } from "smol-toml";
 import MarkdownIt from "markdown-it";
+import markdownItAnchor from "markdown-it-anchor";
 import { createHighlighter, bundledLanguages } from "shiki";
 import Fuse from "fuse.js";
 import { SEARCH_KEYS, type SearchDoc } from "./search-keys";
 
 export type Frontmatter = Record<string, any>;
+
+export type TocEntry = { id: string; title: string; level: number };
 
 export type PageNode = {
   kind: "page";
@@ -25,6 +28,8 @@ export type PageNode = {
   weight?: number;
   extra?: Record<string, any>;
   html: string;
+  /** flat list of h2/h3 headings with anchor ids, in document order */
+  toc: TocEntry[];
 };
 
 export type DirNode = {
@@ -136,6 +141,7 @@ export async function buildContentModel(
   });
 
   const md = new MarkdownIt({ html: true, linkify: true });
+  md.use(markdownItAnchor, { level: [2, 3] });
 
   md.renderer.rules.fence = (tokens, idx) => {
     const token = tokens[idx];
@@ -156,7 +162,24 @@ export async function buildContentModel(
     return `<span class="term-image">[image: ${alt}] ${src}</span>`;
   };
 
-  const render = (body: string): string => md.render(body);
+  function render(body: string): { html: string; toc: TocEntry[] } {
+    const tokens = md.parse(body, {});
+    const toc: TocEntry[] = [];
+    for (let i = 0; i < tokens.length; i++) {
+      const token = tokens[i];
+      if (token.type !== "heading_open") continue;
+      const id = token.attrGet("id");
+      const inline = tokens[i + 1];
+      if (id && inline?.type === "inline") {
+        toc.push({
+          id,
+          title: inline.content.replace(/<[^>]*>/g, "").trim(),
+          level: Number(token.tag.slice(1)),
+        });
+      }
+    }
+    return { html: md.renderer.render(tokens, md.options, {}), toc };
+  }
 
   const topics: Record<string, string[]> = {};
   const searchDocs: SearchDoc[] = [];
@@ -185,7 +208,7 @@ export async function buildContentModel(
       const draft = fm.draft === true;
       if (draft && !includeDrafts) return null;
       sectionFm = fm;
-      sectionHtml = render(body);
+      sectionHtml = render(body).html;
     }
 
     const node: DirNode = {
@@ -217,6 +240,7 @@ export async function buildContentModel(
       if (draft && !includeDrafts) continue;
 
       const name = entry.name.replace(/\.md$/, "");
+      const rendered = render(body);
       const page: PageNode = {
         kind: "page",
         name,
@@ -229,7 +253,8 @@ export async function buildContentModel(
         draft,
         weight: typeof fm.weight === "number" ? fm.weight : undefined,
         extra: fm.extra && typeof fm.extra === "object" ? fm.extra : undefined,
-        html: render(body),
+        html: rendered.html,
+        toc: rendered.toc,
       };
       node.children.push(page);
       recordPage(page);
