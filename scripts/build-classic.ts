@@ -166,7 +166,7 @@ if (!bundle.success) {
   process.exit(1);
 }
 
-await cp(resolve(appDir, "style.css"), resolve(dist, "style.css"));
+await cp(resolve(repoRoot, "src/assets/css/classic.css"), resolve(dist, "style.css"));
 await cp(resolve(repoRoot, "src/assets/fonts/CascadiaMono"), resolve(dist, "fonts/CascadiaMono"), {
   recursive: true,
 });
