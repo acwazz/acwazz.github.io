@@ -1,7 +1,12 @@
 {
   "name": "emanueleaddis-it",
   "private": true,
-  "workspaces": ["terminal", "classic"],
+  "type": "module",
+  "scripts": {
+    "build:terminal": "bun scripts/build-terminal-content.ts && bun scripts/build-terminal.ts",
+    "build:classic": "bun scripts/build-classic.ts",
+    "build": "bun run build:terminal && bun run build:classic"
+  },
   "dependencies": {
     "feed": "^6.0.0",
     "fuse.js": "^7.5.0",
@@ -9,6 +14,15 @@
     "markdown-it-anchor": "^10.1.1",
     "shiki": "^3.0.0",
     "sitemap": "^10.0.0",
-    "smol-toml": "^1.3.1"
+    "smol-toml": "^1.3.1",
+    "solid-js": "^1.9.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@babel/preset-typescript": "^7.28.0",
+    "@types/bun": "latest",
+    "@types/markdown-it": "^14.1.2",
+    "babel-preset-solid": "^1.9.19",
+    "typescript": "^5.7.0"
   }
 }

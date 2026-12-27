@@ -2,17 +2,17 @@
 default:
     just -l
 
-# Installs dependencies for all workspaces
+# Installs dependencies
 install:
     bun install
 
 # Builds the terminal UI into dist/
 build-terminal:
-    cd terminal && bun run build
+    bun run build:terminal
 
 # Builds the classic site into dist/classic/ (run after build-terminal, which clears dist/)
 build-classic:
-    cd classic && bun run build
+    bun run build:classic
 
 # Builds both UIs into dist/
 build: build-terminal build-classic

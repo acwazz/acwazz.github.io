@@ -31,11 +31,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Build terminal
-        working-directory: terminal
-        run: bun run build
+        run: bun run build:terminal
       - name: Build classic
-        working-directory: classic
-        run: bun run build
+        run: bun run build:classic
       - name: Add CNAME
         run: cp CNAME dist/CNAME
       - name: Upload artifact

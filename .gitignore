@@ -3,9 +3,6 @@
 .impeccable/config.local.json
 dist
 node_modules
-terminal/node_modules
-terminal/src/content.generated.json
-terminal/src/search.generated.json
-terminal/dist
-classic/node_modules
-classic/src/search-data.generated.json
+src/terminal/content.generated.json
+src/terminal/search.generated.json
+src/classic/search-data.generated.json

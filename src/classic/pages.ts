@@ -1,4 +1,4 @@
-import type { DirNode, PageNode, TocEntry } from "../../shared/src/build";
+import type { DirNode, PageNode, TocEntry } from "../common/build";
 import { escapeHtml } from "./layout";
 
 function pageHeader(title: string): string {

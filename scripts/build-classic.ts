@@ -2,9 +2,9 @@ import { mkdir, writeFile, cp, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import { Feed } from "feed";
 import { SitemapStream, streamToPromise } from "sitemap";
-import { buildContentModel } from "../../shared/src/build";
-import type { DirNode, PageNode } from "../../shared/src/build";
-import { layout } from "../src/layout";
+import { buildContentModel } from "../src/common/build";
+import type { DirNode, PageNode } from "../src/common/build";
+import { layout } from "../src/classic/layout";
 import {
   homePage,
   devSectionPage,
@@ -13,7 +13,7 @@ import {
   topicsIndexPage,
   topicTermPage,
   notFoundPage,
-} from "../src/pages";
+} from "../src/classic/pages";
 function findNode(root: DirNode, path: string): DirNode | PageNode | undefined {
   if (path === "/") return root;
   let node: DirNode | PageNode = root;
@@ -26,9 +26,9 @@ function findNode(root: DirNode, path: string): DirNode | PageNode | undefined {
   return node;
 }
 
-const appDir = resolve(import.meta.dir, "..");
-const repoRoot = resolve(appDir, "..");
-const contentDir = resolve(repoRoot, "shared/src/content");
+const repoRoot = resolve(import.meta.dir, "..");
+const appDir = resolve(repoRoot, "src/classic");
+const contentDir = resolve(repoRoot, "src/content");
 const dist = resolve(repoRoot, "dist/classic");
 const baseUrl = process.env.BASE_URL ?? "https://emanueleaddis.it/classic";
 
@@ -150,12 +150,12 @@ await writeFile(resolve(dist, "rss.xml"), feed.rss2());
 
 // Search data for the client bundle + static assets
 await writeFile(
-  resolve(appDir, "src/search-data.generated.json"),
+  resolve(appDir, "search-data.generated.json"),
   JSON.stringify({ index: model.searchIndex, docs: model.searchDocs }),
 );
 
 const bundle = await Bun.build({
-  entrypoints: [resolve(appDir, "src/app.client.ts")],
+  entrypoints: [resolve(appDir, "app.client.ts")],
   outdir: dist,
   naming: "app.js",
   minify: true,
@@ -166,11 +166,11 @@ if (!bundle.success) {
   process.exit(1);
 }
 
-await cp(resolve(appDir, "src/style.css"), resolve(dist, "style.css"));
-await cp(resolve(repoRoot, "shared/src/assets/fonts/CascadiaMono"), resolve(dist, "fonts/CascadiaMono"), {
+await cp(resolve(appDir, "style.css"), resolve(dist, "style.css"));
+await cp(resolve(repoRoot, "src/assets/fonts/CascadiaMono"), resolve(dist, "fonts/CascadiaMono"), {
   recursive: true,
 });
 await mkdir(resolve(dist, "imgs"), { recursive: true });
-await cp(resolve(repoRoot, "shared/src/assets/imgs/favicon.png"), resolve(dist, "imgs/favicon.png"));
+await cp(resolve(repoRoot, "src/assets/imgs/favicon.png"), resolve(dist, "imgs/favicon.png"));
 
 console.log(`Built classic → ${dist}`);

@@ -1,7 +1,7 @@
 import Fuse from "fuse.js";
 import searchData from "./search.generated.json";
 import type { SearchData, SearchDoc } from "./types";
-import { SEARCH_KEYS } from "../../shared/src/search-keys";
+import { SEARCH_KEYS } from "../common/search-keys";
 
 const data = searchData as unknown as SearchData;
 const index = Fuse.parseIndex<SearchDoc>(data.index);

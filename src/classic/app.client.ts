@@ -1,7 +1,7 @@
 // Small vanilla client script: theme toggle, experience filter, code-copy buttons,
 // and a Fuse.js-powered search modal. No framework needed for this much interactivity.
 import Fuse from "fuse.js";
-import { SEARCH_KEYS } from "../../shared/src/search-keys";
+import { SEARCH_KEYS } from "../common/search-keys";
 import searchData from "./search-data.generated.json";
 
 function applyTheme() {

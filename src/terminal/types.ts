@@ -30,7 +30,7 @@ export type Content = {
   topics: Record<string, string[]>;
 };
 
-export type { SearchDoc } from "../../shared/content/search-keys";
+export type { SearchDoc } from "../common/search-keys";
 
 export type SearchData = {
   index: object;

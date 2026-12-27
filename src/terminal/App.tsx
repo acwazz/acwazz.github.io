@@ -645,16 +645,20 @@ export function App() {
           >
             &lt;dev&gt;
           </a>
+          <button
+            class="term-bar-btn"
+            type="button"
+            title="Search"
+            onClick={() => {
+              setInputValue("search ");
+              inputEl?.focus();
+            }}
+          >
+            search
+          </button>
           <button class="term-bar-btn" type="button" onClick={toggleTheme}>
             theme
           </button>
-          <a
-            class="term-bar-btn"
-            href={classicUrl(viewPath())}
-            onClick={() => setMode("classic")}
-          >
-            classic
-          </a>
         </div>
       </div>
 
@@ -764,6 +768,13 @@ export function App() {
         <kbd class="term-kbd">Ctrl+L</kbd> to clear the terminal
       </div>
       </div>
+      <a
+        class="term-switch"
+        href={classicUrl(viewPath())}
+        onClick={() => setMode("classic")}
+      >
+        [&gt;_ classic]
+      </a>
     </>
   );
 }
